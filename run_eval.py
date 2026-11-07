@@ -23,6 +23,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from review import write_review_xlsx
+
 ROOT = Path(__file__).parent
 QUESTIONS = ROOT / "data" / "questions.jsonl"
 
@@ -166,7 +168,8 @@ def summarise(rows: list[dict], out: Path, model: str, judge: str) -> None:
     lines += ["", "## Weakest answers", ""]
     for r in sorted(graded, key=lambda r: r["grade"]["coverage"])[:8]:
         lines.append(f"- **{r['id']}** ({r['grade']['coverage']:.0%}): {r['grade'].get('summary', '')}")
-    lines += ["", "Judge grades are a first pass. See review.csv for the answers a lawyer should check."]
+    lines += ["", "Judge grades are a first pass. review.xlsx is the advocate's sheet (judge grades hidden); "
+              "compare_review.py measures how far the judge and the advocate agree."]
     (out / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -215,7 +218,13 @@ def main() -> None:
 
     summarise(rows, out, args.model, args.judge)
     write_review_csv(rows, out)
-    print(f"\nDone. See {out / 'summary.md'} and {out / 'review.csv'}")
+    xlsx = write_review_xlsx(rows, out)
+    print(f"\nDone. See {out / 'summary.md'}")
+    if xlsx:
+        print(f"Send {xlsx} to the advocate. Save their filled copy as {out / 'review_filled.xlsx'}, then run:")
+        print(f"  python compare_review.py {out}")
+    else:
+        print("Install openpyxl (pip install openpyxl) to get the advocate's review.xlsx with drop-downs.")
 
 
 if __name__ == "__main__":

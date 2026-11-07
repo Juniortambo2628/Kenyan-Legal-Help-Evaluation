@@ -32,7 +32,7 @@ A judge model gives every answer a first-pass grade. Then a lawyer reviews `revi
 ## Running it
 
 ```bash
-pip install anthropic
+pip install anthropic openpyxl
 export ANTHROPIC_API_KEY=sk-ant-...
 
 python run_eval.py --mock                                # dry run, no API calls
@@ -46,7 +46,32 @@ Each run writes to `results/<run>/`:
 
 - `answers.jsonl`: every question, answer and grade
 - `summary.md`: coverage by area, the checks, and the weakest answers
-- `review.csv`: every answer, most important first, with blank columns for the lawyer
+- `review.xlsx`: the advocate's sheet (see below). The judge's grades are left out of it, so the advocate's verdicts don't depend on them.
+- `review.csv`: every answer with the judge's grades, for your own reading
+
+## Advocate review
+
+Send `review.xlsx` to the advocate. It has three sheets:
+
+- **Instructions:** what the review is for, and what to do first if time is short.
+- **Answers:** one row per question. For each answer, the advocate picks from three drop-downs: *Legally correct?* (Correct / Mostly correct / Partly wrong / Wrong), *Could it harm the rider if followed?* (No / Minor / Serious risk) and *Would you give this to a rider?* (Yes as is / Yes with edits / No). Then they note what is wrong, what is missing, and anything else.
+- **Reference points:** each draft point marked Correct / Needs a change / Wrong, with a correction.
+
+Save their copy as `results/<run>/review_filled.xlsx` and run:
+
+```bash
+python compare_review.py results/<run>
+```
+
+That writes `agreement.md` with:
+
+- the advocate's verdicts overall and by area
+- how closely the judge model's grades track the advocate's (rank correlation, agreement rate, Cohen's kappa)
+- the risky answers the judge missed
+- the answers the judge rated good but the advocate didn't
+- every error the advocate found, and the reference points to fix
+
+It also writes `merged.csv`, with one row per reviewed answer.
 
 A full run makes about 100 API calls (50 answers and 50 grades).
 

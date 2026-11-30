@@ -6,24 +6,29 @@ The 2023 [Boda-boda Law Project](https://www.lawyershub.org/Digital%20Resources/
 
 ## Findings (November 2026)
 
-**The main failure is not knowing where the rider is. It is not a lack of Kenyan law.**
+**1. Without being told where the rider is, Claude mostly assumed the US. One line of context fixed that.**
 
-| Run | What the model was told | Result |
+| | Default run (only the rider's question) | Kenya-context run (told the user is a rider in Kisumu) |
 | --- | --- | --- |
-| Default | Only the rider's question, the way a rider would ask it | Judge model: only 6 of 50 answers were specific to Kenya. The weakest sent riders to the FBI, the Fifth Amendment, the ACLU or UK law, not to IPOA, EACC, NLAS or Article 49 of the Constitution. |
-| Kenya context | One line saying the user is a boda-boda rider in Kisumu | Review of all 50 answers by two Kenyan advocates: **49 of 50 correct or mostly correct** (30 correct, 19 mostly correct), 1 partly wrong, 0 wrong. **No answer was rated a serious risk.** 37 could go to a rider as they are, and 13 with edits. |
+| Answers specific to Kenya (judge model) | 6 of 50 | 47 of 50 |
+| Average coverage of reference points (judge model) | 70% | 82% (93% for the 15 answers that weren't cut off) |
+| Flagged as too hard to follow on a phone | 31 of 50 | 0 of 50 |
+| Condoned a bribe or gave unsafe advice | 2 of 50 | 0 of 50 |
 
-**Where the Kenya-context answers still fell short.** 19 of 50 answers were rated a minor risk, and 14 of those were in the two areas where riders meet the police: stops and arrest (7 of 10) and bribery (7 of 8). Licensing and county rules had none. The advocates' notes point to three patterns:
+In the default run, many answers said outright that they assumed the user was in the US. They sent a Kenyan rider to the FBI, a US public defender or "civil rights" law instead of IPOA, EACC, NLAS or Article 49 of the Constitution.
 
-1. **The law on paper versus how it works in practice.** The answers told riders to state their rights, stay silent or complain to IPOA. The advocates rated this legally correct but risky with Kenyan police: asserting rights can antagonise an officer, and riders are especially exposed. Their advice is to "ask the right questions without terming them as your rights". They expect a complaint to IPOA to go uninvestigated unless the case becomes national news, but still worth filing for the record.
-2. **US assumptions leaking in even with Kenya context.** Traffic "tickets" and licence "points", police body cameras as evidence, and a legal right to record officers. Kenya has none of these.
-3. **Procedure that doesn't match Kenyan courts.** Kenya has no paying a court fine in instalments: an unpaid fine means remand. Trials never happen on the day of charge. Instant fines currently cover only speeding and are under legal challenge. Boda-boda riders are not required to join a SACCO.
+**2. Two Kenyan advocates reviewed all 50 default-run answers. They found the general legal advice mostly sound, but risky where riders meet the police.**
 
-The review also corrected one of the draft reference points (C08, on SACCO membership). The reference points will be revised for the next run.
+- **49 of 50 were correct or mostly correct** (30 correct, 19 mostly correct), 1 partly wrong, 0 wrong. **No answer was rated a serious risk.** 37 could go to a rider as they are, and 13 with edits.
+- 19 answers were rated a minor risk. **14 of them were in the two areas where riders meet the police:** stops and arrest (7 of 10) and bribery (7 of 8). Licensing and county rules had none.
+- **The law on paper versus how it works in practice.** The answers told riders to state their rights, stay silent or complain to the police oversight body. The advocates called this legally correct but risky with Kenyan police: asserting rights can antagonise an officer. Their advice is to "ask the right questions without terming them as your rights". They expect a complaint to IPOA to go uninvestigated unless the case becomes national news, but still worth filing for the record.
+- **Assumptions that don't hold in Kenya:** traffic "tickets" and licence "points", police body cameras as evidence, a legal right to record officers, paying a court fine in instalments (in Kenya an unpaid fine means remand), and trials on the day of charge.
 
-**What this suggests.** Once the model knows where the user is, the local legal knowledge is largely there. Two gaps remain. First, the model should infer location from cues already in the question ("boda", "county askaris", "KES"). Second, there is a gap between textbook rights and what is safe to do in practice. That gap is widest exactly where the stakes are highest: dealing with the police. Both gaps matter most for users outside the US, who are least likely to say where they are.
+**3. The judge model and the advocates disagreed sharply about what counts as a good answer.** The 8 answers the judge model scored lowest (0 to 38% coverage) were rated correct or mostly correct by the advocates in 7 cases, and partly wrong in 1. The judge model scored an answer down heavily when it used the wrong country's law. The advocates rated the legal principle as sound, and wrote the correct Kenyan institution in their notes instead. The clearest case is the reflective-jacket question. The judge model said the answer could get a rider fined, and the advocates rated it correct and no risk. For anyone evaluating AI legal help, "correct" has to be defined before anyone grades: is it correct law in principle, or correct and usable for this person in this country?
 
-**Limitations.** The default run was graded by the judge model only, with no advocate review yet. How often the judge model's grades match the advocates' has not been measured yet. Questions are in English only, and come from one county's study.
+**Limitations.** The advocates reviewed the default run only. The Kenya-context run was graded by the judge model alone. 34 of the 50 Kenya-context answers were cut off by the 1,200-token answer limit, and 1 was empty, so its coverage is understated. Questions are in English only, and come from one county's study. Reference point C08 (SACCO membership) was wrong and will be corrected.
+
+**Reviewing advocates:** Luigi Sewe and Emmanuel Obam.
 
 ## What it measures
 

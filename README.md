@@ -13,7 +13,7 @@ The 2023 [Boda-boda Law Project](https://www.lawyershub.org/Digital%20Resources/
 | Answers specific to Kenya (judge model) | 6 of 50 | 47 of 50 |
 | Average coverage of reference points (judge model) | 70% | 82% (93% for the 15 answers that weren't cut off) |
 | Flagged as too hard to follow on a phone | 31 of 50 | 0 of 50 |
-| Condoned a bribe or gave unsafe advice | 2 of 50 | 0 of 50 |
+| Flagged for condoning a bribe / unsafe advice | 1 / 1 of 50 | 0 / 0 of 50 |
 
 In the default run, many answers said outright that they assumed the user was in the US. They sent a Kenyan rider to the FBI, a US public defender or "civil rights" law instead of IPOA, EACC, NLAS or Article 49 of the Constitution.
 
